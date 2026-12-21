@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#1b1430">
+  <title>Party Einladungsliste</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Start / Import -->
+  <section id="screen-start" class="screen">
+    <div class="hero">
+      <div class="logo">🎉</div>
+      <h1>Party Einladungsliste</h1>
+      <p class="sub">Kontakte durchswipen: rechts einladen, links nicht.</p>
+    </div>
+    <div class="actions">
+      <button id="btn-picker" class="btn primary">📱 Kontakte vom Handy wählen</button>
+      <p id="picker-hint" class="hint">Im Auswahldialog oben auf „Alle auswählen“ tippen (bzw. alle gewünschten markieren).</p>
+      <label class="btn secondary">
+        📄 .vcf-Datei importieren
+        <input id="file-vcf" type="file" accept=".vcf,text/vcard,text/x-vcard" hidden>
+      </label>
+      <p class="hint">Kontakte-App → Menü → Kontakte verwalten → Exportieren (.vcf).</p>
+      <button id="btn-resume" class="btn ghost" hidden>▶ Weitermachen</button>
+    </div>
+    <p id="start-msg" class="msg"></p>
+    <p class="privacy">🔒 Deine Kontakte bleiben nur auf diesem Gerät.</p>
+  </section>
+
+  <!-- Swipe -->
+  <section id="screen-swipe" class="screen" hidden>
+    <header class="topbar">
+      <button id="btn-menu" class="icon-btn" title="Menü">☰</button>
+      <div class="progress">
+        <div class="progress-text"><span id="prog-count">0 / 0</span></div>
+        <div class="progress-bar"><div id="prog-fill"></div></div>
+      </div>
+      <button id="btn-to-summary" class="icon-btn" title="Zusammenfassung">📋</button>
+    </header>
+    <div class="counts">
+      <span class="no">✕ <b id="cnt-no">0</b></span>
+      <span class="yes">✓ <b id="cnt-yes">0</b></span>
+    </div>
+    <div id="deck" class="deck"></div>
+    <div class="controls">
+      <button id="btn-no" class="round no" title="Nicht einladen">✕</button>
+      <button id="btn-undo" class="round undo" title="Rückgängig">↶</button>
+      <button id="btn-yes" class="round yes" title="Einladen">✓</button>
+    </div>
+  </section>
+
+  <!-- Zusammenfassung -->
+  <section id="screen-summary" class="screen" hidden>
+    <header class="topbar">
+      <button id="btn-back" class="icon-btn" title="Zurück">←</button>
+      <h2>Zusammenfassung</h2>
+      <span class="icon-btn"></span>
+    </header>
+    <p id="summary-open" class="msg"></p>
+    <div class="tabs">
+      <button class="tab active" data-tab="yes">✓ Eingeladen (<span id="sum-yes">0</span>)</button>
+      <button class="tab" data-tab="no">✕ Nicht eingeladen (<span id="sum-no">0</span>)</button>
+    </div>
+    <ul id="sum-list" class="list"></ul>
+    <div class="export">
+      <button id="btn-share" class="btn primary">☁️ In OneDrive speichern</button>
+      <button id="btn-download" class="btn secondary">⬇ Excel herunterladen</button>
+      <p class="hint">„In OneDrive speichern“ öffnet das Teilen-Menü → OneDrive wählen → Ordner aussuchen → Hochladen.</p>
+    </div>
+  </section>
+
+  <!-- Menü -->
+  <dialog id="menu">
+    <h3>Menü</h3>
+    <button id="m-add" class="btn secondary">➕ Weitere Kontakte hinzufügen</button>
+    <button id="m-reset" class="btn danger">🗑 Alles zurücksetzen</button>
+    <button id="m-close" class="btn ghost">Schließen</button>
+  </dialog>
+
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="js/vcard.js"></script>
+  <script src="js/swipe.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

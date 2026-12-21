@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "generated": "2026-12-21T15:55:00Z",
+  "entries": {
+    ".gitignore": "Schließt Zwischendateien sowie echte Kontaktdaten (.vcf/.xlsx) vom öffentlichen Repo aus",
+    "CLAUDE.md": "Projektanleitung für Claude: Zweck, Stack, Befehle, Deploy und Stolperfallen",
+    "css": "Stylesheets der App",
+    "css/style.css": "Gesamtes Styling: Screens, Swipe-Karten, Buttons, Zusammenfassungsliste, Menü-Dialog",
+    "icons": "App-Icons für Homescreen, Favicon und PWA-Manifest",
+    "icons/icon-192.png": "App-Icon 192 px für Homescreen und Manifest",
+    "icons/icon-512.png": "App-Icon 512 px für Manifest und Splashscreen",
+    "icons/icon-maskable-512.png": "Maskierbares 512-px-Icon mit Sicherheitsrand für Android-Icon-Formen",
+    "icons/icon.svg": "Vektor-Originalicon, auch als Favicon genutzt",
+    "index.html": "Einstiegsseite mit den drei Screens (Import, Swipe, Zusammenfassung) und dem Menü",
+    "js": "App-Logik in Vanilla-JS, ohne Build-Schritt",
+    "js/app.js": "Zustand, Rendering, Events und localStorage-Persistenz; Import, Entscheiden, Rückgängig",
+    "js/export.js": "Baut die Excel-Datei mit SheetJS und teilt sie per Android-Teilen-Menü (Fallback: Download)",
+    "js/swipe.js": "Pointer-Gesten und Rausflieg-Animation der Kontaktkarten",
+    "js/vcard.js": "vCard-Parser (2.1/3.0/4.0) für den .vcf-Import inkl. QUOTED-PRINTABLE",
+    "manifest.webmanifest": "PWA-Manifest: Name, Farben, Icons, Standalone-Modus",
+    "sw.js": "Service Worker: Network-first mit Cache-Fallback für Offline-Start; VERSION bei Änderungen erhöhen",
+    "vendor": "Lokal eingebundene Fremdbibliotheken",
+    "vendor/xlsx.full.min.js": "SheetJS 0.20.3 zum Erzeugen der .xlsx-Datei im Browser"
+  }
+}
