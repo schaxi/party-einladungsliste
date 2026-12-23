@@ -1,6 +1,6 @@
 // Service Worker: App-Dateien cachen, damit die App offline startet.
 // Bei Änderungen an App-Dateien VERSION erhöhen, sonst sehen Nutzer die alte Version.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'party-einladungsliste-' + VERSION;
 const FILES = [
   './', 'index.html', 'css/style.css',

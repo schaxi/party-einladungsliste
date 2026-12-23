@@ -23,6 +23,10 @@
 
   function addContacts(list) {
     const known = new Set(state.contacts.map(keyOf));
+    // Namen-Index, damit Kontakte nur mit Namen (z. B. aus WhatsApp Web) nicht doppelt landen
+    const normName = n => n.toLowerCase().replace(/\s+/g, ' ').trim();
+    const byName = new Map();
+    for (const c of state.contacts) if (!byName.has(normName(c.name))) byName.set(normName(c.name), c);
     let added = 0;
     for (const raw of list) {
       const c = {
@@ -32,9 +36,19 @@
       };
       if (!c.name) c.name = c.tel[0] || c.email[0] || '';
       if (!c.name) continue;
+      const sameName = byName.get(normName(c.name));
+      const nameOnly = x => !x.tel.length && !x.email.length;
+      if (sameName && nameOnly(c)) continue;             // nur Name, Person schon da
+      if (sameName && nameOnly(sameName)) {               // vorhandener Eintrag nur mit Namen → Daten ergänzen
+        sameName.tel = c.tel;
+        sameName.email = c.email;
+        known.add(keyOf(sameName));
+        continue;
+      }
       const k = keyOf(c);
       if (known.has(k)) continue;
       known.add(k);
+      byName.set(normName(c.name), c);
       c.id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
       state.contacts.push(c);
       added++;

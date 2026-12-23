@@ -31,6 +31,7 @@ WAT-Framework wird nicht verwendet (klassische Web-App).
 - UI-Texte auf Deutsch.
 - **Bei Änderungen an App-Dateien `VERSION` in `sw.js` erhöhen** und neue Dateien in `FILES` eintragen.
 - `navigator.share` braucht eine Nutzer-Geste: Die Excel-Datei synchron bauen, vor `share()` kein `await` auf langsame Dinge.
-- Duplikate werden über Name + letzte 9 Ziffern der ersten Telefonnummer (sonst E-Mail) erkannt.
+- Duplikate werden über Name + letzte 9 Ziffern der ersten Telefonnummer (sonst E-Mail) erkannt. Kontakte nur mit Namen (ohne Nummer/E-Mail, z. B. aus WhatsApp Web) gelten als doppelt, sobald der Name existiert; kommt später derselbe Name mit Nummer, wird der vorhandene Eintrag ergänzt.
+- `WhatsApp-Kontakte.vcf` im Projekt-Root: einmalig aus WhatsApp Web ausgelesene Kontaktnamen (538, nur Namen) zum Import in die App. Nicht im Repo (`*.vcf` ignoriert).
 - Offene (nicht geswipte) Kontakte kommen nicht in die Excel.
 - `*.vcf` / `*.xlsx` sind in `.gitignore`: niemals echte Kontaktdaten committen (Repo ist öffentlich).
